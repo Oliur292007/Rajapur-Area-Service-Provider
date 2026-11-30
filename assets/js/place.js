@@ -19,7 +19,7 @@ function render(){
  $('placeCategory').textContent=cat[lang==='bn'?1:0];$('placeTitle').textContent=name;$('breadcrumbPlace').textContent=name;document.title=name+' | Rajapur Area Services';
  $('placeAddress').textContent=localized('address');$('placeDescription').textContent=desc;
  $('placeShowcase').classList.toggle('has-cover',!!cover);$('placeCover').hidden=!cover;$('placeFallback').hidden=!!cover;if(cover){$('placeCover').src=cover;$('placeCover').alt=name;}
- $('placePhotoCredit').innerHTML=place.cover_image_credit?esc(t('photoCredit')+': '+place.cover_image_credit)+(safeUrl(place.cover_image_source_url)?' · <a href="'+esc(safeUrl(place.cover_image_source_url))+'" target="_blank" rel="noopener noreferrer">Source</a>':''):'';
+ $('placePhotoCredit').innerHTML=place.cover_image_credit?esc(t('photoCredit')+': '+place.cover_image_credit)+(safeUrl(place.cover_image_source_url)?' · <a href="'+esc(safeUrl(place.cover_image_source_url))+'" target="_blank" rel="noopener noreferrer">'+t('sourceLink')+'</a>':''):'';
  $('historyPanel').hidden=!history;$('placeHistory').innerHTML=textBlock(history)||'<p>'+t('noHistory')+'</p>';
  $('descriptionPanel').hidden=!desc;$('placeAbout').innerHTML=textBlock(desc);
  const gallery=[...new Set([cover,...(Array.isArray(place.gallery_urls)?place.gallery_urls:[]),...images.map(x=>x.image_url)].map(safeUrl).filter(Boolean))];
