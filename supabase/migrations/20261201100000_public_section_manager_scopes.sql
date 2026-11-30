@@ -66,3 +66,60 @@ from public.service_providers
 where verification_status='verified' and is_active=true;
 
 grant select on public.manager_service_providers to authenticated;
+
+
+-- Keep the existing section-manager audit trail consistent for every newly managed table.
+create or replace function public.log_section_manager_change()
+returns trigger
+language plpgsql
+security definer
+set search_path to ''
+as $function$
+declare
+ v_target_type text; v_target_id uuid; v_row_id uuid; v_old jsonb; v_new jsonb; v_teacher_id uuid; v_place_type text;
+begin
+ v_row_id:=coalesce((to_jsonb(new)->>'id')::uuid,(to_jsonb(old)->>'id')::uuid);
+ if tg_table_name='teacher_public_contacts' then
+  v_row_id:=coalesce((to_jsonb(new)->>'teacher_id')::uuid,(to_jsonb(old)->>'teacher_id')::uuid);
+ end if;
+ if tg_table_name in ('transport_operators','bus_routes','bus_schedules') then
+  v_target_type:='transport_operator';
+  if tg_table_name='transport_operators' then v_target_id:=v_row_id;
+  elsif tg_table_name='bus_routes' then v_target_id:=coalesce((to_jsonb(new)->>'operator_id')::uuid,(to_jsonb(old)->>'operator_id')::uuid);
+  else select r.operator_id into v_target_id from public.bus_routes r where r.id=coalesce((to_jsonb(new)->>'route_id')::uuid,(to_jsonb(old)->>'route_id')::uuid); end if;
+ elsif tg_table_name in ('educational_institutions','teachers','teacher_public_contacts') then
+  v_target_type:='educational_institution';
+  if tg_table_name='educational_institutions' then v_target_id:=v_row_id;
+  elsif tg_table_name='teachers' then v_target_id:=coalesce((to_jsonb(new)->>'institution_id')::uuid,(to_jsonb(old)->>'institution_id')::uuid);
+  else v_teacher_id:=coalesce((to_jsonb(new)->>'teacher_id')::uuid,(to_jsonb(old)->>'teacher_id')::uuid); select t.institution_id into v_target_id from public.teachers t where t.id=v_teacher_id; end if;
+ elsif tg_table_name='emergency_contacts' then
+  v_target_type:='emergency_contacts'; v_target_id:='00000000-0000-4000-8000-000000000001'::uuid;
+ elsif tg_table_name='places' then
+  v_place_type:=coalesce(to_jsonb(new)->>'place_type',to_jsonb(old)->>'place_type');
+  if v_place_type='important_location' then v_target_type:='important_locations'; v_target_id:='00000000-0000-4000-8000-000000000003'::uuid;
+  else v_target_type:='places_heritage'; v_target_id:='00000000-0000-4000-8000-000000000002'::uuid; end if;
+ elsif tg_table_name='area_statistics' then
+  v_target_type:='area_information'; v_target_id:='00000000-0000-4000-8000-000000000004'::uuid;
+ elsif tg_table_name='services' then
+  v_target_type:='local_services'; v_target_id:='00000000-0000-4000-8000-000000000005'::uuid;
+ else
+  v_target_type:='organization';
+  if tg_table_name='organizations' then v_target_id:=v_row_id;
+  else v_target_id:=coalesce((to_jsonb(new)->>'organization_id')::uuid,(to_jsonb(old)->>'organization_id')::uuid); end if;
+ end if;
+ v_old:=case when tg_op in ('UPDATE','DELETE') then to_jsonb(old) else null end;
+ v_new:=case when tg_op in ('INSERT','UPDATE') then to_jsonb(new) else null end;
+ insert into public.section_manager_audit_logs(actor_user_id,target_type,target_id,table_name,row_id,action,old_data,new_data)
+ values(auth.uid(),v_target_type,v_target_id,tg_table_name,v_row_id,tg_op,v_old,v_new);
+ if tg_op='DELETE' then return old; else return new; end if;
+end;
+$function$;
+
+drop trigger if exists section_manager_audit_emergency_contacts on public.emergency_contacts;
+create trigger section_manager_audit_emergency_contacts after insert or update or delete on public.emergency_contacts for each row execute function public.log_section_manager_change();
+drop trigger if exists section_manager_audit_places on public.places;
+create trigger section_manager_audit_places after insert or update or delete on public.places for each row execute function public.log_section_manager_change();
+drop trigger if exists section_manager_audit_area_statistics on public.area_statistics;
+create trigger section_manager_audit_area_statistics after insert or update or delete on public.area_statistics for each row execute function public.log_section_manager_change();
+drop trigger if exists section_manager_audit_services on public.services;
+create trigger section_manager_audit_services after insert or update or delete on public.services for each row execute function public.log_section_manager_change();
