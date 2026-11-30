@@ -19,7 +19,7 @@ begin
       ('places','places_heritage','00000000-0000-4000-8000-000000000002','Heritage Places','place_type <> ''important_location'''),
       ('places','important_locations','00000000-0000-4000-8000-000000000003','Important Locations','place_type = ''important_location'''),
       ('area_statistics','area_information','00000000-0000-4000-8000-000000000004','Area Information','true'),
-      ('services','local_services','00000000-0000-4000-8000-000000000005','Local Services','true')
+      ('services','local_services','00000000-0000-4000-8000-000000000005','Local Services','exists (select 1 from public.service_providers p where p.id = services.provider_id and p.verification_status = ''verified'' and p.is_active = true)')
     ) as s(table_name,target_type,target_id,display_name,row_filter)
   loop
     foreach action in array array['select','insert','update','delete'] loop
