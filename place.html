@@ -1,52 +1,61 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Detailed information about places, attractions and heritage in Rajapur, Jhalakathi.">
-  <meta name="theme-color" content="#f7f8fc">
-  <meta name="robots" content="index,follow">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore the places and heritage of Rajapur, Jhalakathi.">
+  <meta name="theme-color" content="#f7f8fc"><meta name="robots" content="index,follow">
   <title>Place Details | Rajapur Area Services</title>
-  <link rel="icon" href="logo.png">
-  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="icon" href="logo.png"><link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
-  <header class="site-header"><div class="header-inner">
-    <a class="brand" href="index.html" aria-label="Rajapur Area Services home"><img src="logo.png" alt="" class="brand-logo"><span class="brand-copy"><strong>Rajapur</strong><small>Area Services</small></span></a>
-    <nav class="desktop-nav" aria-label="Main navigation"><a href="index.html" data-i18n="navHome">Home</a><a href="about.html" data-i18n="navAbout">About</a><a href="category.html?slug=emergency-contacts" data-i18n="navEmergency">Emergency</a></nav>
-    <div class="header-actions">
-      <button class="icon-button language-toggle" id="languageToggle" type="button" aria-label="Change language">বাংলা</button>
-      <label class="theme-control"><span class="sr-only" data-i18n="themeLabel">Theme</span><select id="themeSelect" aria-label="Theme"><option value="system" data-i18n="themeSystem">System</option><option value="light" data-i18n="themeLight">Light</option><option value="dark" data-i18n="themeDark">Dark</option></select></label>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span><span class="sr-only" data-i18n="menu">Menu</span></button>
+<a class="skip-link" href="#main" data-i18n="skip">মূল কনটেন্টে যান</a>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="index.html" aria-label="Rajapur Area Services home"><img src="logo.png" alt="" class="brand-logo"><span class="brand-copy"><strong>Rajapur</strong><small>Area Services</small></span></a>
+  <nav class="desktop-nav" aria-label="Main navigation"><a href="index.html" data-i18n="navHome">হোম</a><a href="about.html" data-i18n="navAbout">পরিচিতি</a><a href="category.html?slug=emergency-contacts" data-i18n="navEmergency">জরুরি সেবা</a></nav>
+  <div class="header-actions"><button class="icon-button language-toggle" id="languageToggle" type="button" aria-label="Change language">English</button>
+    <label class="theme-control"><span class="sr-only" data-i18n="themeLabel">থিম</span><select id="themeSelect" aria-label="Theme"><option value="system" data-i18n="themeSystem">ডিভাইস অনুযায়ী</option><option value="light" data-i18n="themeLight">উজ্জ্বল</option><option value="dark" data-i18n="themeDark">অন্ধকার</option></select></label>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span><span class="sr-only" data-i18n="menu">মেনু</span></button>
+  </div>
+</div><nav class="mobile-nav" id="mobileNav" hidden aria-label="Mobile navigation"><a href="index.html" data-i18n="navHome">হোম</a><a href="about.html" data-i18n="navAbout">পরিচিতি</a><a href="category.html?slug=emergency-contacts" data-i18n="navEmergency">জরুরি সেবা</a></nav></header>
+<main id="main" class="directory-page section-wrap place-page">
+  <div class="breadcrumb"><a href="index.html" data-i18n="navHome">হোম</a><span>/</span><a href="category.html?slug=places-heritage" data-i18n="places">দর্শনীয় স্থান ও ঐতিহ্য</a><span>/</span><span id="breadcrumbPlace">স্থান</span></div>
+  <section class="place-showcase">
+    <div class="place-showcase-image" id="placeShowcase"><img id="placeCover" alt="" hidden><div class="place-image-fallback" id="placeFallback" aria-hidden="true">🏛️</div><div class="place-showcase-shade"></div>
+      <div class="place-showcase-copy"><span id="placeCategory" class="place-category-pill">স্থান পরিচিতি</span><h1 id="placeTitle">তথ্য লোড হচ্ছে…</h1><p id="placeAddress" class="place-address-line"></p></div>
+      <div class="place-showcase-tools"><span id="placePhotoCredit" class="place-photo-credit"></span><div id="placeActions" class="place-detail-actions"></div></div>
     </div>
-  </div><nav class="mobile-nav" id="mobileNav" hidden aria-label="Mobile navigation"><a href="index.html" data-i18n="navHome">Home</a><a href="about.html" data-i18n="navAbout">About</a><a href="category.html?slug=emergency-contacts" data-i18n="navEmergency">Emergency</a></nav></header>
-  <main id="main" class="directory-page section-wrap">
-    <div class="breadcrumb"><a href="index.html" data-i18n="navHome">Home</a><span>/</span><a href="category.html?slug=places-heritage" data-i18n="places">Places & Heritage</a><span>/</span><span id="breadcrumbPlace">Place</span></div>
-    <section class="place-detail-hero">
-      <span id="placeCategory" class="section-kicker">PLACE DETAILS</span>
-      <h1 id="placeTitle">Loading place…</h1>
-      <p id="placeAddress" class="facility-address"></p>
-      <img id="placeCover" class="place-detail-cover" alt="" hidden>
-      <p id="placeDescription" class="place-detail-intro"></p>
-      <div id="placeActions" class="place-detail-actions"></div>
-    </section>
-    <div class="place-detail-layout">
-      <div class="place-detail-main">
-        <section id="historyPanel" class="place-detail-panel" hidden><h2 data-i18n="history">History & background</h2><div id="placeHistory"></div></section>
-        <section id="descriptionPanel" class="place-detail-panel" hidden><h2 data-i18n="aboutPlace">About this place</h2><div id="placeAbout"></div></section>
-        <section id="galleryPanel" class="place-detail-panel" hidden><h2 data-i18n="gallery">Photo gallery</h2><div id="placeGallery" class="place-gallery"></div></section>
-        <section id="mapPanel" class="place-detail-panel" hidden><h2 data-i18n="locationMap">Location map</h2><iframe id="placeMap" class="place-map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Place location map"></iframe></section>
-      </div>
-      <aside class="place-detail-panel"><h2 data-i18n="visitorInfo">Visitor information</h2><div id="placeFacts" class="place-detail-facts"></div></aside>
+    <div class="place-intro-card"><div><span class="section-kicker" data-i18n="quickIntro">এক নজরে</span><p id="placeDescription" class="place-detail-intro"></p></div><div class="place-intro-icon">📍</div></div>
+  </section>
+  <div class="place-detail-layout">
+    <div class="place-detail-main">
+      <section id="historyPanel" class="place-detail-panel place-content-panel" hidden><div class="place-panel-heading"><span>📜</span><div><span class="section-kicker" data-i18n="storyKicker">অতীতের গল্প</span><h2 data-i18n="history">ইতিহাস ও পটভূমি</h2></div></div><div id="placeHistory" class="place-rich-copy"></div></section>
+      <section id="galleryPanel" class="place-detail-panel" hidden><div class="place-panel-heading"><span>📷</span><div><span class="section-kicker" data-i18n="galleryKicker">চোখে দেখা</span><h2 data-i18n="gallery">ছবির গ্যালারি</h2></div></div><div id="placeGallery" class="place-gallery"></div></section>
+      <section id="descriptionPanel" class="place-detail-panel place-content-panel" hidden><div class="place-panel-heading"><span>✨</span><div><span class="section-kicker" data-i18n="moreAbout">আরও জানুন</span><h2 data-i18n="aboutPlace">স্থানটি সম্পর্কে</h2></div></div><div id="placeAbout" class="place-rich-copy"></div></section>
+      <section id="mapPanel" class="place-detail-panel" hidden><div class="place-panel-heading"><span>🗺️</span><div><span class="section-kicker" data-i18n="findUs">এখানে আসুন</span><h2 data-i18n="locationMap">অবস্থান মানচিত্র</h2></div></div><iframe id="placeMap" class="place-map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Place location map"></iframe></section>
     </div>
-    <p id="directoryStatus" class="status-message" role="status"></p>
-    <a class="back-link" href="category.html?slug=places-heritage">← <span data-i18n="backPlaces">Back to Places & Heritage</span></a>
-  </main>
-  <footer class="site-footer"><div class="footer-main section-wrap">
-    <div class="footer-brand"><a class="brand footer-logo" href="index.html"><img src="logo.png" alt=""><span class="brand-copy"><strong>Rajapur</strong><small>Area Services</small></span></a><p data-i18n="footerAbout">Connecting people with the information and services that matter locally.</p><div class="social-links"><a href="https://facebook.com/profile.php?id=61554547630245" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><a href="https://www.youtube.com/@rpst2022" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a></div></div>
-    <div class="footer-column"><h3 data-i18n="quickLinks">Quick links</h3><a href="index.html" data-i18n="navHome">Home</a><a href="category.html?slug=places-heritage" data-i18n="places">Places & Heritage</a><a href="category.html?slug=important-locations" data-i18n="importantLocations">Important Locations</a></div>
-    <div class="footer-column"><h3 data-i18n="contact">Contact</h3><a href="mailto:rpst.rajapur@gmail.com">rpst.rajapur@gmail.com</a><a href="https://rajapur.jhalakathi.gov.bd/" target="_blank" rel="noopener noreferrer" data-i18n="upazilaSite">Rajapur Upazila</a><span>Rajapur Pilot Science and Technology Club (RPST)</span></div>
-  </div><div class="footer-bottom section-wrap"><span>© <span id="currentYear"></span> Rajapur Area Services · RPST</span><span>Developed by <a href="https://oliur-portfolio-github.vercel.app/" target="_blank" rel="noopener noreferrer"><strong>MD Oliur Rahman</strong></a></span></div></footer>
-  <script type="module" src="assets/js/place.js"></script>
+    <aside class="place-detail-panel place-visitor-panel"><div class="place-panel-heading"><span>🧭</span><div><span class="section-kicker" data-i18n="planVisit">ভ্রমণ পরিকল্পনা</span><h2 data-i18n="visitorInfo">দর্শনার্থীদের তথ্য</h2></div></div><div id="placeFacts" class="place-detail-facts"></div></aside>
+  </div>
+  <section class="place-experience-section">
+    <div class="place-section-title"><div><span class="section-kicker" data-i18n="communityVoice">ভ্রমণকারীদের কথা</span><h2 data-i18n="experiencesTitle">দর্শনার্থীদের অভিজ্ঞতা</h2><p data-i18n="experiencesIntro">যারা ঘুরে এসেছেন, তাদের অভিজ্ঞতা পড়ুন এবং নিজের অভিজ্ঞতাও শেয়ার করুন।</p></div><div class="experience-count" id="experienceCount">0</div></div>
+    <div class="experience-grid"><div class="experience-list" id="experienceList"><div class="experience-empty" data-i18n="experienceLoading">অভিজ্ঞতা লোড হচ্ছে…</div></div>
+      <form id="experienceForm" class="experience-form"><div class="place-panel-heading"><span>✍️</span><div><span class="section-kicker" data-i18n="shareKicker">আপনার গল্প</span><h3 data-i18n="shareTitle">আপনার অভিজ্ঞতা লিখুন</h3></div></div>
+        <label class="experience-field"><span data-i18n="yourName">আপনার নাম (ঐচ্ছিক)</span><input id="visitorName" type="text" maxlength="80" autocomplete="name" placeholder="নাম"></label>
+        <label class="experience-field"><span data-i18n="rating">আপনার রেটিং</span><select id="visitorRating" required><option value="5">★★★★★ — 5</option><option value="4">★★★★☆ — 4</option><option value="3">★★★☆☆ — 3</option><option value="2">★★☆☆☆ — 2</option><option value="1">★☆☆☆☆ — 1</option></select></label>
+        <label class="experience-field"><span data-i18n="visitDate">ভ্রমণের তারিখ (ঐচ্ছিক)</span><input id="visitDate" type="date"></label>
+        <label class="experience-field"><span data-i18n="yourExperience">আপনার অভিজ্ঞতা</span><textarea id="visitorExperience" minlength="20" maxlength="3000" rows="5" required placeholder="আপনার ভ্রমণের অভিজ্ঞতা লিখুন…"></textarea></label>
+        <label class="experience-field"><span data-i18n="photoLink">ছবির লিংক (ঐচ্ছিক)</span><input id="visitorPhoto" type="url" placeholder="https://…"></label>
+        <p class="experience-privacy" data-i18n="moderationNote">জমা দেওয়া অভিজ্ঞতা যাচাইয়ের পর প্রকাশ করা হবে।</p>
+        <button class="experience-submit" type="submit" id="experienceSubmit" data-i18n="submitExperience">অভিজ্ঞতা জমা দিন</button><p id="experienceMessage" class="experience-message" role="status"></p>
+      </form>
+    </div>
+  </section>
+  <p id="directoryStatus" class="status-message" role="status"></p>
+  <a class="back-link" href="category.html?slug=places-heritage">← <span data-i18n="backPlaces">দর্শনীয় স্থান ও ঐতিহ্যে ফিরুন</span></a>
+</main>
+<footer class="site-footer"><div class="footer-main section-wrap">
+  <div class="footer-brand"><a class="brand footer-logo" href="index.html"><img src="logo.png" alt=""><span class="brand-copy"><strong>Rajapur</strong><small>Area Services</small></span></a><p data-i18n="footerAbout">রাজাপুরের মানুষকে প্রয়োজনীয় স্থানীয় তথ্য ও সেবার সঙ্গে যুক্ত করার উদ্যোগ।</p><div class="social-links"><a href="https://facebook.com/profile.php?id=61554547630245" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><a href="https://www.youtube.com/@rpst2022" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a></div></div>
+  <div class="footer-column"><h3 data-i18n="quickLinks">প্রয়োজনীয় লিংক</h3><a href="index.html" data-i18n="navHome">হোম</a><a href="category.html?slug=places-heritage" data-i18n="places">দর্শনীয় স্থান ও ঐতিহ্য</a><a href="category.html?slug=important-locations" data-i18n="importantLocations">গুরুত্বপূর্ণ স্থান</a></div>
+  <div class="footer-column"><h3 data-i18n="contact">যোগাযোগ</h3><a href="mailto:rpst.rajapur@gmail.com">rpst.rajapur@gmail.com</a><a href="https://rajapur.jhalakathi.gov.bd/" target="_blank" rel="noopener noreferrer" data-i18n="upazilaSite">রাজাপুর উপজেলা</a><span>Rajapur Pilot Science and Technology Club (RPST)</span></div>
+</div><div class="footer-bottom section-wrap"><span>© <span id="currentYear"></span> Rajapur Area Services · RPST</span><span>Developed by <a href="https://oliur-portfolio-github.vercel.app/" target="_blank" rel="noopener noreferrer"><strong>MD Oliur Rahman</strong></a></span></div></footer>
+<script type="module" src="assets/js/place.js"></script>
 </body></html>
