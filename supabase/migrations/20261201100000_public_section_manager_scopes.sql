@@ -65,6 +65,7 @@ select id,business_name
 from public.service_providers
 where verification_status='verified' and is_active=true;
 
+revoke all on public.manager_service_providers from public, anon;
 grant select on public.manager_service_providers to authenticated;
 
 
