@@ -31,7 +31,9 @@ function renderRecords(term=''){
  const grid=$('recordGrid'),dict=copy[language],items=applyRecordSearch(term);
  $('recordCount').textContent=items.length+' '+dict.items;
  if(!items.length){grid.innerHTML='<div class="empty-state"></div>';grid.firstElementChild.textContent=records.length?dict.noResults:dict.notAvailable;return;}
- const extraContacts=r=>r.secondaryPhone?'<a class="record-call" href="tel:'+esc(r.secondaryPhone.replace(/[^+0-9]/g,''))+'">'+dict.alternateCall+': '+esc(r.secondaryPhone)+'</a>':'';\n const mapLink=r=>r.mapUrl?'<a class="record-external" href="'+esc(safeHttpUrl(r.mapUrl))+'" target="_blank" rel="noopener noreferrer">'+dict.viewMap+' ↗</a>':'';\n const scheduleMarkup=s=>'<div class="operator-schedule"><div class="operator-schedule-heading">'+esc(s.title)+'</div>'+(s.meta?'<p>'+esc(s.meta)+'</p>':'')+(s.description?'<p>'+esc(s.description)+'</p>':'')+(s.phone?'<a class="record-call" href="tel:'+esc(s.phone.replace(/[^+0-9]/g,''))+'">'+dict.call+': '+esc(s.phone)+'</a>':'')+'</div>';
+ const extraContacts=r=>r.secondaryPhone?'<a class="record-call" href="tel:'+esc(r.secondaryPhone.replace(/[^+0-9]/g,''))+'">'+dict.alternateCall+': '+esc(r.secondaryPhone)+'</a>':'';
+ const mapLink=r=>r.mapUrl?'<a class="record-external" href="'+esc(safeHttpUrl(r.mapUrl))+'" target="_blank" rel="noopener noreferrer">'+dict.viewMap+' ↗</a>':'';
+ const scheduleMarkup=s=>'<div class="operator-schedule"><div class="operator-schedule-heading">'+esc(s.title)+'</div>'+(s.meta?'<p>'+esc(s.meta)+'</p>':'')+(s.description?'<p>'+esc(s.description)+'</p>':'')+(s.phone?'<a class="record-call" href="tel:'+esc(s.phone.replace(/[^+0-9]/g,''))+'">'+dict.call+': '+esc(s.phone)+'</a>':'')+'</div>';
  grid.innerHTML=items.map(r=>{
   if(r.kind==='education_institution'){
    const href='institution.html?institution='+encodeURIComponent(r.institutionId);
