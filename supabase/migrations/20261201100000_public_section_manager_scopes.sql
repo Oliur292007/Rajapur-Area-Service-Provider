@@ -45,6 +45,7 @@ begin
 end $$;
 
 -- Managers can choose only verified, active service providers when adding a service.
+drop policy if exists "Assigned managers read verified service providers" on public.service_providers;
 create policy "Assigned managers read verified service providers"
 on public.service_providers for select to authenticated
 using (
