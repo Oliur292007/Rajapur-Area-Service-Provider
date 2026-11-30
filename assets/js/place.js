@@ -11,7 +11,7 @@ bn:{skip:'মূল কনটেন্টে যান',navHome:'হোম',navA
 };
 const t=k=>words[lang][k]||k;
 function theme(v){const x=v==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):v;document.documentElement.dataset.theme=x;document.documentElement.style.colorScheme=x;}
-function textBlock(value){return value?'<p>'+esc(value)+'</p>':'';}
+function textBlock(value){if(!value)return '';const clean=String(value).replace(/\\r\\n/g,'\\n').replace(/\\n/g,'\\n').replace(/\\r/g,'\\n').replace(/\\s+$/gm,'').trim();return clean.split(/\\n\\s*\\n/).map(part=>part.trim()).filter(Boolean).map(part=>'<p>'+esc(part)+'</p>').join('');}
 function fact(label,value){return value?'<div class="place-detail-fact"><strong>'+esc(label)+'</strong><span>'+esc(value)+'</span></div>':'';}
 function applyLanguage(){
  document.documentElement.lang=lang;document.body.lang=lang;
@@ -50,6 +50,7 @@ function render(){
  if(hasCoords)actions.push('<a href="https://www.google.com/maps?q='+encodeURIComponent(lat+','+lon)+'" target="_blank" rel="noopener noreferrer">'+t('viewMap')+'</a>');
  if(listing?.phone)actions.push('<a href="tel:'+esc(listing.phone.replace(/[^+0-9]/g,''))+'">'+t('phone')+'</a>');
  if(safeUrl(listing?.website_url))actions.push('<a href="'+esc(safeUrl(listing.website_url))+'" target="_blank" rel="noopener noreferrer">'+t('website')+'</a>');
+ if(safeUrl(listing?.source_url))actions.push('<a href="'+esc(safeUrl(listing.source_url))+'" target="_blank" rel="noopener noreferrer">'+t('source')+'</a>');
  $('placeActions').innerHTML=actions.join('');
 }
 async function init(){
