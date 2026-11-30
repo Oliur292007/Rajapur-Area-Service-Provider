@@ -31,3 +31,43 @@ Legacy URLs redirect to `category.html?slug=<category>&q=<optional-search-term>`
 - Audit remaining static content and internal links across all live templates.
 - Ensure category and detail pages use a consistent header/footer, language and theme controls.
 - Convert any remaining standalone content into database-driven records where a matching schema exists, without publishing unverified legacy data.
+
+
+# Full Website Dynamic UI Migration — Pass 2
+
+## Scope
+Continue the responsive, Supabase-backed public-site audit after the legacy compatibility-page pass. Authentication and section-manager workflows were intentionally left unchanged.
+
+## Code fixes
+- Moved the Places & Heritage place-type label helper to module scope. The directory loader previously referenced a helper declared only inside the card renderer, which could throw a `ReferenceError` before heritage records were rendered.
+- Fixed a literal escaped-newline sequence in `assets/js/about.js` that made the module invalid JavaScript.
+- Updated homepage global search to query the privacy-safe `public_doctors` view rather than the underlying `doctors` table.
+- Aligned transport global search visibility with the directory: include records marked public or active, while the UI still indicates verification status for inactive public operators.
+- Hardened the PostgREST OR-search term sanitizer to neutralize commas as well as wildcard and filter syntax characters.
+
+## Database verification
+Read-only verification on 2026-11-30:
+- Places: 14 active / 14 total.
+- Emergency contacts: 6 active / 6 total.
+- Area statistics: 0 records.
+- Published general listings: 0.
+- Published services: 0.
+
+No fabricated data was added. Empty states remain the correct public behavior for categories with no published records.
+
+## Security observations
+- Public SELECT policies for places and emergency contacts are constrained to active rows.
+- Public SELECT policy for listings is constrained to `status = 'published'`.
+- Public SELECT policy for services is constrained to `status = 'published'`.
+- Area statistics currently have a public SELECT policy; no records exist at this time.
+- The global doctor search now uses the safe public view so phone visibility and listed-facility rules remain controlled by the view.
+
+## Not included
+- No changes to manager authentication, manager assignments, or manager CRUD.
+- No Vercel deployment was triggered.
+- No legacy data was bulk-published beyond the previously confirmed Places & Heritage and Emergency Contact records.
+
+## Remaining audit
+- Browser-level smoke test of all nine categories in Bangla and English.
+- Verify the live deployment after the user-authorized deployment window.
+- Continue checking legacy pages and search result routing against each category's public query.
