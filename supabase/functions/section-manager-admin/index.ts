@@ -9,7 +9,8 @@ const sectionTargets=[
  {type:"places_heritage",id:"00000000-0000-4000-8000-000000000002",name:"Places & Heritage"},
  {type:"important_locations",id:"00000000-0000-4000-8000-000000000003",name:"Important Locations"},
  {type:"area_information",id:"00000000-0000-4000-8000-000000000004",name:"Rajapur Information"},
- {type:"local_services",id:"00000000-0000-4000-8000-000000000005",name:"Local Services"}
+ {type:"local_services",id:"00000000-0000-4000-8000-000000000005",name:"Local Services"},
+ {type:"blood_donation",id:"00000000-0000-4000-8000-000000000006",name:"Blood Donation"}
 ];
 const allowedTarget=new Set(["transport_operator","organization","educational_institution",...sectionTargets.map(x=>x.type)]);
 const permissionKeys=["view","add","edit","delete"];
