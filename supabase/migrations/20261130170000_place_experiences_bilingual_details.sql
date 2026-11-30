@@ -1,0 +1,11 @@
+-- Place detail bilingual content and visitor-submitted experiences
+alter table public.places add column if not exists name_bn text, add column if not exists description_bn text, add column if not exists historical_details_bn text, add column if not exists address_bn text, add column if not exists how_to_reach_bn text, add column if not exists best_time_to_visit_bn text, add column if not exists visitor_tips_bn text, add column if not exists facilities_bn text, add column if not exists cover_image_credit text, add column if not exists cover_image_source_url text;
+create table if not exists public.place_experiences (id uuid primary key default gen_random_uuid(), place_id uuid not null references public.places(id) on delete cascade, visitor_name text, rating smallint not null check (rating between 1 and 5), visit_date date, experience text not null check (char_length(trim(experience)) between 20 and 3000), photo_url text, status text not null default 'pending' check (status in ('pending','published','rejected')), created_at timestamptz not null default now(), constraint place_experiences_name_length check (visitor_name is null or char_length(visitor_name) <= 80), constraint place_experiences_photo_url check (photo_url is null or photo_url ~* '^https?://'));
+create index if not exists place_experiences_public_idx on public.place_experiences(place_id,status,created_at desc);
+alter table public.place_experiences enable row level security;
+revoke all on public.place_experiences from anon, authenticated;
+grant select,insert on public.place_experiences to anon,authenticated;
+drop policy if exists "Public can read published place experiences" on public.place_experiences;
+create policy "Public can read published place experiences" on public.place_experiences for select to anon,authenticated using (status='published');
+drop policy if exists "Visitors can submit pending place experiences" on public.place_experiences;
+create policy "Visitors can submit pending place experiences" on public.place_experiences for insert to anon,authenticated with check (status='pending' and exists (select 1 from public.places p where p.id=place_id and p.is_active=true and p.place_type<>'important_location'));
