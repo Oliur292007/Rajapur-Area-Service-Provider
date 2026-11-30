@@ -94,3 +94,25 @@ No fabricated data was added. Empty states remain the correct public behavior fo
 - Database insert was idempotent and returned one active, public hospital organization record.
 - Public category filters derive counts from the currently returned active place records; no legacy or unverified place data was added.
 - Vercel deployment status is checked separately after the GitHub commits.
+
+
+# Places & Heritage dedicated detail pages — 2026-11-30
+
+## Public directory behavior
+- Removed Important Locations from the Places & Heritage category filter chips and counts.
+- The Places & Heritage query now excludes `place_type = important_location`; those records remain available through the separate Important Locations category.
+- Every active Places & Heritage card now links to its own detail URL: `place.html?id=<place UUID>`.
+- Reclassified Saturia Zamindar Bari from Heritage to Historical Places; other existing records were retained in their existing classifications.
+
+## Detail page
+- Added a reusable, database-driven individual place page with category, name, summary, history, description, visitor information, opening hours, map, optional contact/website, cover image and gallery.
+- Detail page only loads active records that are not Important Locations.
+- Added optional structured place fields: `how_to_reach`, `best_time_to_visit`, `visitor_tips`, `facilities`, `cover_image_url`, and `gallery_urls`.
+- Directory Admin can now edit these fields, including a JSON array of up to 20 HTTP(S) gallery image URLs. Existing fields for description, historical details, address, map coordinates and opening hours remain available.
+- Updated the admin Edge Function to select, validate and save the new detail fields; deployed version 5.
+- Empty optional details and images remain blank rather than being fabricated. Existing historical narratives are rendered as readable paragraphs.
+
+## Existing public place records
+- 7 active non-Important-Location places remain in Places & Heritage.
+- 7 active Important Location records remain in their separate category.
+- No place records were deleted.
