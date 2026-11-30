@@ -119,7 +119,7 @@ function showSearchMessage(message, busy = false) {
   document.getElementById('categorySearch').setAttribute('aria-expanded', 'true');
 }
 function searchOr(columns, term) {
-  const safe = term.replace(/[%,_()"\\]/g, ' ').replace(/\s+/g, ' ').trim();
+  const safe = term.replace(/[%,_(),"\\]/g, ' ').replace(/\s+/g, ' ').trim();
   return columns.map(column => column + '.ilike.%' + safe + '%').join(',');
 }
 function searchTarget(slug, term) {
@@ -141,10 +141,10 @@ async function runGlobalSearch(rawTerm) {
   const jobs = [
     supabase.from('categories').select('name,slug,description').eq('is_active',true).or(pattern).limit(5).then(r => ({kind:'category',slug:null,rows:r.data||[],error:r.error})),
     supabase.from('listings').select('title,summary,address,category_id,categories(slug)').eq('status','published').or(searchOr(['title','summary','description','address','union_name'],term)).limit(8).then(r => ({kind:'listing',slug:'local-services',rows:r.data||[],error:r.error})),
-    supabase.from('doctors').select('full_name,specialty,qualifications,bio').eq('is_active',true).or(searchOr(['full_name','specialty','qualifications','bio'],term)).limit(5).then(r => ({kind:'doctor',slug:'healthcare',rows:r.data||[],error:r.error})),
+    supabase.from('public_doctors').select('full_name,specialty,qualifications,bio').or(searchOr(['full_name','specialty','qualifications','bio'],term)).limit(5).then(r => ({kind:'doctor',slug:'healthcare',rows:r.data||[],error:r.error})),
     supabase.from('services').select('title,description,service_area').eq('status','published').or(searchOr(['title','description','service_area'],term)).limit(5).then(r => ({kind:'service',slug:'local-services',rows:r.data||[],error:r.error})),
     supabase.from('educational_institutions').select('name,institution_type,address').or('is_public.eq.true,is_active.eq.true').or(searchOr(['name','institution_type','address'],term)).limit(5).then(r => ({kind:'education',slug:'education',rows:r.data||[],error:r.error})),
-    supabase.from('transport_operators').select('name,description').eq('is_active',true).or(searchOr(['name','description'],term)).limit(4).then(r => ({kind:'transport',slug:'transport',rows:r.data||[],error:r.error})),
+    supabase.from('transport_operators').select('name,description').or('is_public.eq.true,is_active.eq.true').or(searchOr(['name','description'],term)).limit(4).then(r => ({kind:'transport',slug:'transport',rows:r.data||[],error:r.error})),
     supabase.from('emergency_contacts').select('title,organization_name,description,address').eq('is_active',true).or(searchOr(['title','organization_name','description','address'],term)).limit(4).then(r => ({kind:'emergency',slug:'emergency-contacts',rows:r.data||[],error:r.error})),
     supabase.from('places').select('name,description,address,place_type').eq('is_active',true).or(searchOr(['name','description','historical_details','address','place_type'],term)).limit(5).then(r => ({kind:'place',slug:'places-heritage',rows:r.data||[],error:r.error})),
     supabase.from('area_statistics').select('topic,metric_label,notes').or(searchOr(['topic','metric_label','notes'],term)).limit(4).then(r => ({kind:'information',slug:'rajapur-information',rows:r.data||[],error:r.error}))
