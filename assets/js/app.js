@@ -61,7 +61,10 @@ function applyLanguage() {
   const toggle = document.getElementById('languageToggle');
   toggle.textContent = language === 'en' ? 'বাংলা' : 'English';
   toggle.setAttribute('aria-label', language === 'en' ? 'Switch to Bangla' : 'Switch to English');
-  renderCategories(document.getElementById('categorySearch').value);
+  const search = document.getElementById('categorySearch');
+  renderCategories(search.value);
+  const results = document.getElementById('globalSearchResults');
+  if (!results.hidden && search.value.trim().length >= 2) handleGlobalSearch(search.value);
 }
 function renderCategories(query = '') {
   const grid = document.getElementById('categoryGrid');
