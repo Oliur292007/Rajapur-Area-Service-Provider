@@ -45,6 +45,8 @@ Continue the responsive, Supabase-backed public-site audit after the legacy comp
 - Aligned transport global search visibility with the directory: include records marked public or active, while the UI still indicates verification status for inactive public operators.
 - Hardened the PostgREST OR-search term sanitizer to neutralize commas as well as wildcard and filter syntax characters.
 
+- Kept Places & Heritage and Important Locations place-type labels language-aware after toggling Bangla/English without requiring a page reload.
+
 ## Database verification
 Read-only verification on 2026-11-30:
 - Places: 14 active / 14 total.
