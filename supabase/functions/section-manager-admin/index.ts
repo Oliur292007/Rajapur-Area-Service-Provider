@@ -4,7 +4,14 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const originAllowed = "https://amader-rajapur.vercel.app";
 const cors = {"Access-Control-Allow-Origin":originAllowed,"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"GET, POST, PATCH, OPTIONS","Vary":"Origin"};
 const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json","Cache-Control":"no-store"}});
-const allowedTarget=new Set(["transport_operator","organization","educational_institution"]);
+const sectionTargets=[
+ {type:"emergency_contacts",id:"00000000-0000-4000-8000-000000000001",name:"Emergency Contacts"},
+ {type:"places_heritage",id:"00000000-0000-4000-8000-000000000002",name:"Places & Heritage"},
+ {type:"important_locations",id:"00000000-0000-4000-8000-000000000003",name:"Important Locations"},
+ {type:"area_information",id:"00000000-0000-4000-8000-000000000004",name:"Rajapur Information"},
+ {type:"local_services",id:"00000000-0000-4000-8000-000000000005",name:"Local Services"}
+];
+const allowedTarget=new Set(["transport_operator","organization","educational_institution",...sectionTargets.map(x=>x.type)]);
 const permissionKeys=["view","add","edit","delete"];
 
 Deno.serve(async(req:Request)=>{
@@ -26,8 +33,8 @@ Deno.serve(async(req:Request)=>{
    db.from("section_manager_assignments").select("*").order("created_at",{ascending:false})
   ]);
   const err=ops.error||orgs.error||schools.error||assignments.error;if(err)return json({error:"Could not load manager data"},500);
-  const users=await Promise.all((assignments.data||[]).map(async(a:any)=>{const u=await db.auth.admin.getUserById(a.user_id);return {...a,email:u.data.user?.email||"Unknown account",target_name:a.target_type==="transport_operator"?(ops.data||[]).find((x:any)=>x.id===a.target_id)?.name:a.target_type==="educational_institution"?(schools.data||[]).find((x:any)=>x.id===a.target_id)?.name:(orgs.data||[]).find((x:any)=>x.id===a.target_id)?.name||"Unknown target"};}));
-  return json({operators:ops.data||[],organizations:orgs.data||[],educationalInstitutions:schools.data||[],assignments:users});
+  const users=await Promise.all((assignments.data||[]).map(async(a:any)=>{const u=await db.auth.admin.getUserById(a.user_id);const section=sectionTargets.find(x=>x.type===a.target_type&&x.id===a.target_id);return {...a,email:u.data.user?.email||"Unknown account",target_name:section?.name||(a.target_type==="transport_operator"?(ops.data||[]).find((x:any)=>x.id===a.target_id)?.name:a.target_type==="educational_institution"?(schools.data||[]).find((x:any)=>x.id===a.target_id)?.name:(orgs.data||[]).find((x:any)=>x.id===a.target_id)?.name)||"Unknown target"};}));
+  return json({operators:ops.data||[],organizations:orgs.data||[],educationalInstitutions:schools.data||[],sections:sectionTargets,assignments:users});
  }
  let body:any;try{body=await req.json();}catch{return json({error:"Invalid JSON"},400);}
  if(req.method==="POST"&&body.action==="save_institution"){
@@ -43,11 +50,14 @@ Deno.serve(async(req:Request)=>{
   if(!email.includes("@")||!allowedTarget.has(targetType)||!/^[0-9a-f-]{36}$/i.test(targetId))return json({error:"Valid email and target are required"},400);
   const permissions:any={};for(const key of permissionKeys)permissions[key]=body.permissions?.[key]===true;
   permissions.view=true;
-  const targetCheck=targetType==="transport_operator"
-    ? await db.from("transport_operators").select("id").eq("id",targetId).maybeSingle()
-    : targetType==="educational_institution"
-      ? await db.from("educational_institutions").select("id").eq("id",targetId).maybeSingle()
-      : await db.from("organizations").select("id").eq("id",targetId).maybeSingle();
+  const section=sectionTargets.find(x=>x.type===targetType);
+  const targetCheck=section
+    ? {data:section.id===targetId?{id:section.id}:null,error:null}
+    : targetType==="transport_operator"
+      ? await db.from("transport_operators").select("id").eq("id",targetId).maybeSingle()
+      : targetType==="educational_institution"
+        ? await db.from("educational_institutions").select("id").eq("id",targetId).maybeSingle()
+        : await db.from("organizations").select("id").eq("id",targetId).maybeSingle();
   if(targetCheck.error||!targetCheck.data)return json({error:"Selected manager target was not found"},404);
   const users=await db.auth.admin.listUsers({page:1,perPage:1000});
   if(users.error)return json({error:"Could not look up user account"},500);
