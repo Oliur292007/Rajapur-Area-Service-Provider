@@ -73,3 +73,24 @@ No fabricated data was added. Empty states remain the correct public behavior fo
 - Browser-level smoke test of all nine categories in Bangla and English.
 - Verify the live deployment after the user-authorized deployment window.
 - Continue checking legacy pages and search result routing against each category's public query.
+
+
+# Places subcategories and hospital listing — 2026-11-30
+
+## Places & Heritage
+- Added separate place categories: Heritage, Historical Places, Tourist Spots, Religious Places, Natural Places, Important Locations, and Other.
+- Added category filter chips to the public Places & Heritage page, including per-category counts and combined text search.
+- Added Bangla and English labels for every category.
+- Added `historical_place` to the database `places.place_type` constraint; existing place records and categories were preserved.
+- Replaced the free-text place type field in the Directory Admin editor with a category selector. Existing records can be re-categorized during edit; the Edge Function validates allowed values.
+- Updated and deployed `public-directory-admin` Edge Function (version 4).
+
+## Healthcare
+- Added Rajapur Upazila Health Complex under the existing `hospital` organization category.
+- Official DGHS Facility Registry identifies the facility in Rajapur, Jhalokathi, lists its address, official phone and email, and records its facility type as Upazila Health Complex: https://hris.mohfw.gov.bd/public/facility-registry/facilities/2020/profile
+- The public directory displays it under the Hospital label. Existing clinic and hospital records were not changed.
+
+## Verification notes
+- Database insert was idempotent and returned one active, public hospital organization record.
+- Public category filters derive counts from the currently returned active place records; no legacy or unverified place data was added.
+- Vercel deployment status is checked separately after the GitHub commits.
