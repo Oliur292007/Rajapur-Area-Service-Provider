@@ -122,7 +122,7 @@ No fabricated data was added. Empty states remain the correct public behavior fo
 
 - Rebuilt the place detail template into a visual profile with a large photographic hero, structured history and visitor-information cards, a gallery, map, and a responsive visitor-experience area.
 - Added Bangla content columns for place names, descriptions, history, address and visitor guidance. Existing verified active place records now have Bengali names and Bengali narrative content; the language toggle switches the actual database content, not only interface labels.
-- Added licensed Wikimedia Commons cover photographs for Bishkhali River, Galua Paka Mosque, Khanbari Mosque Complex and Saturia Zamindar Bari, with author/license/source attribution displayed on each page.
+- Added CC BY-SA 4.0 Wikimedia Commons cover photographs for Bishkhali River, Galua Paka Mosque, Khanbari Mosque Complex and Saturia Zamindar Bari, with author/license/source attribution displayed on each page. The other heritage pages keep the image slot ready for verified photos rather than showing unrelated stock images.
 - Added optional bilingual content and photo attribution fields to Directory Admin.
 - Added `place_experiences` with public insert restricted to pending submissions, public read restricted to approved/published entries, 1–5 rating, visit date, visitor text and optional photo URL. RLS is enabled; visitors cannot publish or modify their own submissions.
 - Visitor submissions remain pending until reviewed. No visitor personal contact information is collected.
