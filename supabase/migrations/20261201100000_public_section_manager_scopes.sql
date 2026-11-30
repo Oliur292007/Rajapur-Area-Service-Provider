@@ -19,7 +19,7 @@ begin
       ('places','places_heritage','00000000-0000-4000-8000-000000000002','Heritage Places','place_type <> ''important_location'''),
       ('places','important_locations','00000000-0000-4000-8000-000000000003','Important Locations','place_type = ''important_location'''),
       ('area_statistics','area_information','00000000-0000-4000-8000-000000000004','Area Information','true'),
-      ('listings','local_services','00000000-0000-4000-8000-000000000005','Local Service Listings','category_id = ''6dd75cea-430e-4e7a-966a-68e4d2dc38ca''::uuid')
+      ('services','local_services','00000000-0000-4000-8000-000000000005','Local Services','true')
     ) as s(table_name,target_type,target_id,display_name,row_filter)
   loop
     foreach action in array array['select','insert','update','delete'] loop
@@ -43,3 +43,25 @@ begin
     end loop;
   end loop;
 end $$;
+
+-- Managers can choose only verified, active service providers when adding a service.
+create policy "Assigned managers read verified service providers"
+on public.service_providers for select to authenticated
+using (
+  verification_status='verified' and is_active=true and exists (
+    select 1 from public.section_manager_assignments a
+    where a.user_id=(select auth.uid())
+      and a.target_type='local_services'
+      and a.target_id='00000000-0000-4000-8000-000000000005'::uuid
+      and a.is_active and coalesce((a.permissions->>'view')::boolean,false)
+  )
+);
+
+create or replace view public.manager_service_providers
+with (security_invoker=true)
+as
+select id,business_name
+from public.service_providers
+where verification_status='verified' and is_active=true;
+
+grant select on public.manager_service_providers to authenticated;
