@@ -35,7 +35,7 @@ async function init(){
  applyLanguage();
  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(organizationId)){$('doctorGrid').innerHTML='<div class="error-state">'+t('invalid')+'</div>';return;}
  try{
-  const org=await supabase.from('organizations').select('id,name,address,phone,website_url,description,is_active,is_public').eq('id',organizationId).or('is_public.eq.true,is_active.eq.true').maybeSingle();
+  const org=await supabase.from('organizations').select('id,name,address,phone,website_url,description,is_active,is_public').eq('id',organizationId).eq('is_public',true).eq('is_active',true).maybeSingle();
   if(org.error)throw org.error;if(!org.data)throw new Error('Facility unavailable');facility=org.data;
   $('facilityTitle').textContent=org.data.name;$('breadcrumbOrganization').textContent=org.data.name;$('facilityDescription').textContent=org.data.description||(org.data.is_active?'':t('pending'));$('facilityAddress').textContent=org.data.address||'';$('facilityContact').innerHTML=(org.data.phone?'<a class="record-call" href="tel:'+esc(org.data.phone.replace(/[^+0-9]/g,''))+'">'+t('call')+': '+esc(org.data.phone)+'</a>':'')+(safeImage(org.data.website_url)?'<a class="record-external" href="'+esc(safeImage(org.data.website_url))+'" target="_blank" rel="noopener noreferrer">'+(language==='bn'?'ওয়েবসাইট':'Website')+' ↗</a>':'');
   const [d,s]=await Promise.all([
