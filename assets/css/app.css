@@ -221,3 +221,17 @@ html{scroll-behavior:smooth}img{max-width:100%}button,a,select,input,textarea{to
 @media(max-width:620px){.place-page{padding-top:14px}.place-showcase-image{min-height:420px;border-radius:21px}.place-showcase-shade{background:linear-gradient(0deg,rgba(5,15,35,.88),rgba(5,15,35,.05) 90%)}.place-showcase-copy{left:20px;bottom:92px;right:18px}.place-showcase-copy h1{font-size:clamp(34px,10vw,47px)}.place-address-line{font-size:12px}.place-showcase-tools{left:18px;right:15px;bottom:13px;align-items:flex-end}.place-photo-credit{max-width:42%;font-size:9px}.place-detail-actions{gap:5px}.place-detail-actions a{font-size:10px;padding:7px 9px;min-height:34px}.place-intro-card{padding:19px;align-items:flex-start}.place-intro-card p{font-size:14px}.place-intro-icon{width:43px;height:43px;font-size:20px;border-radius:13px}.place-detail-layout{margin-bottom:32px}.place-detail-panel{padding:18px;border-radius:17px}.place-panel-heading h2,.place-panel-heading h3{font-size:18px}.place-rich-copy p{font-size:14px;line-height:1.85}.place-gallery{gap:8px}.place-gallery img{height:145px}.place-section-title{align-items:flex-start}.place-section-title h2{font-size:25px}.place-section-title p{font-size:12px;line-height:1.6}.experience-form{padding:18px}.experience-card{padding:15px}.experience-stars{font-size:11px;letter-spacing:0}}
 
 #placeCover[hidden],#placeFallback[hidden]{display:none!important}
+
+
+/* Clear, bilingual presentation for Rajapur historical area statistics. */
+.area-stat-card{display:block;min-height:0}
+.area-stat-card .record-content{padding:clamp(16px,2.2vw,24px)}
+.area-stat-topline{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.area-stat-topic{display:inline-flex;padding:5px 10px;border-radius:999px;background:var(--surface-soft);color:var(--brand);font-size:.76rem;font-weight:750}
+.area-stat-period{color:var(--muted);font-size:.72rem;line-height:1.45}
+.area-stat-card .record-content h2{font-size:1rem;line-height:1.5;margin:0 0 12px}
+.area-stat-value{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:clamp(1.7rem,4vw,2.35rem);font-weight:850;line-height:1.2;letter-spacing:-.035em;color:var(--text);font-variant-numeric:tabular-nums}
+.area-stat-value span{font-size:.88rem;font-weight:650;letter-spacing:0;color:var(--muted)}
+.area-stat-note{margin:12px 0 4px!important;padding-top:10px;border-top:1px solid var(--line);font-size:.8rem!important;line-height:1.65!important}
+.area-stat-card .record-external{margin-top:8px;font-size:.82rem}
+@media(min-width:1200px){.record-grid:has(.area-stat-card){grid-template-columns:repeat(3,minmax(0,1fr))}}
