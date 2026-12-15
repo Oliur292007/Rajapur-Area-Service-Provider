@@ -60,9 +60,19 @@ Deno.serve(async(req:Request)=>{
         ? await db.from("educational_institutions").select("id").eq("id",targetId).maybeSingle()
         : await db.from("organizations").select("id").eq("id",targetId).maybeSingle();
   if(targetCheck.error||!targetCheck.data)return json({error:"Selected manager target was not found"},404);
-  const users=await db.auth.admin.listUsers({page:1,perPage:1000});
-  if(users.error)return json({error:"Could not look up user account"},500);
-  const targetUser=users.data.users.find((u:any)=>u.email?.toLowerCase()===email);
+  // Search every auth user page instead of silently limiting assignments to
+  // the first 1,000 registered accounts.
+  const perPage=1000;
+  let page=1;
+  let targetUser:any=null;
+  while(!targetUser){
+   const users=await db.auth.admin.listUsers({page,perPage});
+   if(users.error)return json({error:"Could not look up user account"},500);
+   const pageUsers=users.data.users||[];
+   targetUser=pageUsers.find((u:any)=>u.email?.toLowerCase()===email)||null;
+   if(targetUser||pageUsers.length<perPage)break;
+   page++;
+  }
   if(!targetUser)return json({error:"No registered account found for this email. Ask the manager to create an account first."},404);
   const {data,error}=await db.from("section_manager_assignments").upsert({user_id:targetUser.id,target_type:targetType,target_id:targetId,permissions,is_active:true,assigned_by:user.id,updated_at:new Date().toISOString()},{onConflict:"user_id,target_type,target_id"}).select().single();
   if(error)return json({error:"Could not save manager assignment"},500);
